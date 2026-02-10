@@ -21,87 +21,89 @@ export default function Editor({ currentUser, buttonText = "Send", onSubmit, pla
   };
 
   return (
-    <div className={`bg-white p-4 md:p-6 rounded-xl border-2 transition-all duration-200 shadow-sm hover:shadow-md ${
-      isFocused ? 'border-blue-500 shadow-md' : 'border-slate-200'
-    }`}>
-      <div className="flex flex-col md:flex-row items-start gap-4">
-        {/* Avatar - Desktop */}
-        <div className="hidden md:block shrink-0">
-          <img 
-            src={currentUser?.image?.png} 
-            className="w-10 h-10 rounded-full ring-2 ring-slate-100 transition-transform hover:scale-105" 
-            alt={`${currentUser?.username}'s avatar`}
-          />
-        </div>
+    <div className="w-full max-w-4xl mx-auto px-4 pb-4">
+      {/* Input Container */}
+      <div className={`relative bg-white rounded-3xl border transition-all duration-200 ${
+        isFocused 
+          ? 'border-slate-300 shadow-lg' 
+          : 'border-slate-200 shadow-sm'
+      }`}>
+        {/* Textarea */}
+        <textarea 
+          placeholder={placeholder}
+          className="w-full px-4 pt-4 pb-14 rounded-3xl resize-none outline-none text-slate-800 placeholder:text-slate-400 bg-transparent"
+          style={{ minHeight: '52px', maxHeight: '200px' }}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          onKeyDown={handleKeyDown}
+          rows={1}
+        />
+        
+        {/* Bottom Bar */}
+        <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between px-3 pb-3">
+          {/* Left Side - Upload button with Avatar */}
+          <div className="flex items-center gap-2">
+            {/* Upload Button */}
+            <button 
+              className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
+              aria-label="Attach file"
+            >
+              <svg className="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+              </svg>
+            </button>
 
-        {/* Input Section */}
-        <div className="flex-1 w-full flex flex-col gap-3">
-          {/* Mobile Header */}
-          <div className="flex md:hidden items-center gap-2 mb-1">
-            <img 
-              src={currentUser?.image?.png} 
-              className="w-8 h-8 rounded-full ring-2 ring-slate-100" 
-              alt={`${currentUser?.username}'s avatar`}
-            />
-            <span className="text-sm text-slate-600">
-              Commenting as <span className="font-semibold text-slate-800">{currentUser?.username}</span>
-            </span>
+            {/* User Avatar */}
+            <div className="relative">
+              <img 
+                src={currentUser?.image?.png} 
+                className="w-7 h-7 rounded-full ring-1 ring-slate-200" 
+                alt={`${currentUser?.username}'s avatar`}
+              />
+              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-white"></div>
+            </div>
           </div>
 
-          {/* Textarea */}
-          <div className="relative">
-            <textarea 
-              placeholder={placeholder}
-              className={`w-full border-2 rounded-lg p-4 min-h-25 md:min-h-30 resize-none outline-none transition-all duration-200 text-slate-700 placeholder:text-slate-400 ${
-                isFocused 
-                  ? 'border-blue-400 bg-blue-50/30 shadow-sm' 
-                  : 'border-slate-200 bg-slate-50/50'
-              }`}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-              onKeyDown={handleKeyDown}
-            />
-            
+          {/* Right Side */}
+          <div className="flex items-center gap-3">
             {/* Character Counter */}
             {text.length > 0 && (
-              <div className="absolute bottom-3 left-4 text-xs text-slate-400 animate-fadeIn">
-                {text.length} characters
-              </div>
+              <span className="text-xs text-slate-400">
+                {text.length}
+              </span>
             )}
-          </div>
 
-          {/* Actions Row */}
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            {/* Keyboard Hint - Desktop */}
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400">
-              <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded text-[10px] font-mono shadow-sm">
-                Ctrl
-              </kbd>
-              <span>+</span>
-              <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded text-[10px] font-mono shadow-sm">
-                Enter
-              </kbd>
-              <span className="ml-1">to send</span>
-            </div>
-
-            {/* Spacer */}
-            <div className="flex-1 hidden sm:block"></div>
-
-            {/* Submit Button */}
-            <Button 
+            {/* Send Button */}
+            <button
               onClick={handleSubmit}
               disabled={!text.trim()}
-              className="shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md w-full sm:w-auto"
+              className={`p-2 rounded-lg transition-all ${
+                text.trim()
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow-md'
+                  : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+              }`}
+              aria-label={buttonText}
             >
-              <svg className="w-4 h-4 inline mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
               </svg>
-              {buttonText}
-            </Button>
+            </button>
           </div>
         </div>
+      </div>
+
+      {/* Keyboard Hint */}
+      <div className="flex items-center justify-center gap-2 text-xs text-slate-400 mt-2">
+        <kbd className="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-mono">
+          {navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'}
+        </kbd>
+        <span>+</span>
+        <kbd className="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-mono">
+          ↵
+        </kbd>
+        <span>to send</span>
       </div>
     </div>
   )
